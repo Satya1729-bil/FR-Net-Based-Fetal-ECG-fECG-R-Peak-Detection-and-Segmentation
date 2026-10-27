@@ -2,7 +2,7 @@
 
 **Find the fetal heartbeat in ECG recorded from the mother's abdomen.**
 
-Fetal heart monitoring from the mother's abdomen is hard because the mother's own heartbeat and noise dominate the signal. This project filters the raw abdominal ECG and uses an FR-Net CNN-Transformer model in PyTorch to locate each fetal R-peak, the point that marks one fetal heartbeat.
+Fetal heart monitoring from the mother's abdomen is hard because the mother's own heartbeat and noise dominate the signal. This project filters the raw abdominal ECG and uses FR-Net, a residual 1D CNN in PyTorch, to locate each fetal R-peak, the point that marks one fetal heartbeat.
 
 ## Overview
 
@@ -16,7 +16,7 @@ The repository includes a Python implementation, a Jupyter Notebook, ECG recordi
 
 - Process abdominal ECG signals for fetal ECG analysis.
 - Apply preprocessing and filtering techniques to prepare signals.
-- Explore CNN and Transformer-based learning for ECG signal analysis.
+- Use a residual 1D CNN (FR-Net) for ECG signal analysis.
 - Detect fetal R-peak locations from abdominal ECG signals.
 - Support signal segmentation and performance evaluation.
 - Explore deep learning applications in biomedical signal processing.
@@ -26,7 +26,7 @@ The repository includes a Python implementation, a Jupyter Notebook, ECG recordi
 - **ECG signal processing:** Prepare abdominal ECG recordings for analysis.
 - **Signal filtering:** Reduce noise and unwanted signal components.
 - **Deep learning:** Use PyTorch for model development.
-- **CNN–Transformer approach:** Learn local signal patterns and relationships across signal sequences.
+- **Residual CNN (FR-Net):** Learn local waveform patterns across the four abdominal channels.
 - **R-peak detection:** Identify fetal cardiac peak locations.
 - **Segmentation:** Analyze relevant signal regions.
 - **Performance evaluation:** Support quantitative assessment using appropriate metrics.
@@ -57,7 +57,7 @@ flowchart TD
     D --> E["Windowing and Normalization"]
     E --> F["FR-Net Model"]
     F --> G["CNN Feature Extraction"]
-    G --> H["Transformer-Based Learning"]
+    G --> H["Residual CNN Blocks"]
     H --> I["Fetal R-Peak Detection"]
     I --> J["Segmentation / Peak Locations"]
     J --> K["Compare with Reference QRS Annotations"]
@@ -101,10 +101,10 @@ Window size, overlap, and normalization settings should match the implementation
 
 ### Step 5: FR-Net Model
 
-The project explores a CNN–Transformer-based approach.
+FR-Net is a 1D convolutional network built from residual blocks.
 
 - **CNN:** Learns local patterns and features from ECG signals.
-- **Transformer:** Learns relationships across elements of the input sequence.
+- **Residual (skip) connections:** Help the deeper network train stably.
 - **Combined model:** Uses learned features to support fetal R-peak detection and segmentation.
 
 The exact model architecture and prediction format should be confirmed from the model code.
