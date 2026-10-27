@@ -1,6 +1,8 @@
 # FR-Net-Based Fetal ECG R-Peak Detection and Segmentation
 
-A deep learning-based fetal electrocardiogram (fECG) project focused on detecting fetal R-peaks from abdominal ECG signals using an FR-Net approach combining Convolutional Neural Networks (CNNs) and Transformer-based learning.
+**Find the fetal heartbeat in ECG recorded from the mother's abdomen.**
+
+Fetal heart monitoring from the mother's abdomen is hard because the mother's own heartbeat and noise dominate the signal. This project filters the raw abdominal ECG and uses an FR-Net CNN-Transformer model in PyTorch to locate each fetal R-peak, the point that marks one fetal heartbeat.
 
 ## Overview
 
